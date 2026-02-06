@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Comic Sans MS', cursive;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: pink;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+}
+
+h1 {
+  font-size: 3rem;
+  color: #d6336c;
+}
+
+button {
+  font-size: 1.5rem;
+  padding: 15px 30px;
+  margin: 15px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+#yesBtn, .yesClone {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* LOVE SCREEN */
+.love-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: none;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding: 20px;
+}
+
+.love {
+  color: hotpink;
+  font-size: 1.5rem;
+  margin: 10px;
+  animation: float 4s infinite alternate;
+}
+
+@keyframes float {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+  <h1>Will you be my valentines? 💖</h1>
+  <button id="yesBtn">Yes 💘</button>
+  <button id="noBtn">No 💔</button>
+</div>
+
+<div class="love-screen" id="loveScreen"></div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const container = document.getElementById("container");
+const loveScreen = document.getElementById("loveScreen");
+
+noBtn.addEventListener("click", () => {
+  noBtn.remove();
+
+  // create two YES buttons
+  const yes1 = document.createElement("button");
+  const yes2 = document.createElement("button");
+
+  yes1.textContent = "Yes 💘";
+  yes2.textContent = "Yes 💘";
+
+  yes1.className = "yesClone";
+  yes2.className = "yesClone";
+
+  yes1.onclick = yesClicked;
+  yes2.onclick = yesClicked;
+
+  container.appendChild(yes1);
+  container.appendChild(yes2);
+});
+
+document.getElementById("yesBtn").addEventListener("click", yesClicked);
+
+function yesClicked() {
+  container.style.display = "none";
+  loveScreen.style.display = "flex";
+
+  for (let i = 0; i < 80; i++) {
+    const text = document.createElement("div");
+    text.className = "love";
+    text.textContent = "I love you";
+    loveScreen.appendChild(text);
+  }
+}
+</script>
+
+</body>
+</html>
